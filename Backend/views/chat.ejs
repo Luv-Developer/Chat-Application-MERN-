@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat</title>
+    <link rel = "stylesheet" type = "text/css" href = "/stylesheets/chat.css">
+</head>
+<body>
+    <h1>Welcome <%=  user.username %>  😎</h1><br>
+    <input id = "message" type = "text" placeholder="enter the message">
+    <button id = "btn">send</button>
+    <br><br>
+    <h2>Chats ⬇️</h2>
+    <br><br>
+    <div id = "box"></div>
+    <script src="/socket.io/socket.io.js"></script>
+<script>
+    const btn = document.getElementById("btn")
+    const message = document.getElementById("message")
+    const box = document.getElementById("box")
+    const socket = io();
+    let count = 0
+    btn.addEventListener("click",()=>{
+        let data = message.value
+        socket.emit("send-message",data)
+    })
+    socket.on("received-message",(data)=>{
+        if(count%2==0){
+        let p = document.createElement("h3")
+        p.innerText = data
+        box.appendChild(p)
+        count++
+        }
+        else{
+            let p = document.createElement("h4")
+            p.innerText = data
+            box.appendChild(p)
+            count++
+        }
+    })
+</script>
+</body>
+</html>

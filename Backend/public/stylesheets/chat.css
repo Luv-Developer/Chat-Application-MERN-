@@ -1,0 +1,60 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+html , body{
+    padding:5px 5px;
+    width:100%;
+    height:100%;
+    background-color: rgb(16, 15, 15);
+    color:white;
+    background-image: url("https://blog.1a23.com/wp-content/uploads/sites/2/2020/02/Desktop.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+h1{
+    color:aqua;
+}
+#message{
+    border-radius: 5px;
+    border:none;
+    outline:none;
+    width:20%;
+    height:40px;
+    background-color: rgb(8, 71, 72);
+    padding:5px 5px;
+    color:white;
+}
+#message::placeholder{
+    color:rgb(139, 137, 137);
+}
+#btn{
+    font-weight: bold;
+    background-color: rgb(93, 108, 242);
+    border:none;
+    border-radius: 5px;
+    padding:10px 15px;
+    margin-left: 5px;
+    transition:0.1s;
+    color:white;
+}
+#btn:hover{
+    transition:0.1s;
+    cursor: pointer;
+    box-shadow: 0px 0px 10px rgb(93, 108, 242);
+}
+h2{
+    margin-left: 40px;
+}
+h3{
+    color:greenyellow;
+    font-size:15px;
+}
+h4{
+    margin-left: 200px;
+    color:darksalmon;
+}
